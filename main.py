@@ -84,7 +84,7 @@ class StudentResponse(StudentCreate):
         elif self.marks >= 70:
             return "B"
         elif self.marks >= 60:
-            return "c"
+            return "C"
         else:
             return "F"
         

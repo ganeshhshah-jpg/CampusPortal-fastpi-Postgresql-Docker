@@ -106,7 +106,22 @@ def get_db():
 # Part 8: Create the FastAPI app
 from fastapi import FastAPI, Path, Depends, Query
 from sqlalchemy.orm import Session
+from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI()
+
+origins = [
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+    "https://YOUR-FRONTEND-NAME.onrender.com",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 from fastapi.staticfiles import StaticFiles
 app.mount("/portal", StaticFiles(directory=os.path.join(os.path.dirname(os.path.abspath(__file__)), "static"), html=True), name="portal")

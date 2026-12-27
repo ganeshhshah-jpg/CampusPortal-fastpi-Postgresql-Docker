@@ -161,13 +161,23 @@ const toasts = $('#toasts');
    API layer
    ============================================================ */
 
+/* API connection to Render backend (no trailing slash) */
+const API_BASE_URL = 'https://campusportal-fastpi-postgresql-docker.onrender.com';
+
 async function api(path, options = {}) {
-  const res = await fetch(path, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  });
+  const url = `${API_BASE_URL}${path}`;
+  const headers = new Headers(options.headers || {});
+
+  /* only requests with a body need a Content-Type */
+  if (options.body && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+
+  const res = await fetch(url, { ...options, headers });
+
   let data = null;
   try { data = await res.json(); } catch { data = null; }
+
   if (!res.ok) {
     const err = new Error(`Request failed (${res.status})`);
     err.status = res.status;

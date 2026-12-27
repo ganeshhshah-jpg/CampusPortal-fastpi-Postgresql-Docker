@@ -112,7 +112,7 @@ app = FastAPI()
 origins = [
     "http://localhost:5500",
     "http://127.0.0.1:5500",
-    "https://YOUR-FRONTEND-NAME.onrender.com",
+    "https://campusportal-fastpi-postgresql-docker-2.onrender.com",
 ]
 
 app.add_middleware(

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Campus Arrives — Campus Portal</title>
+<meta name="description" content="A scroll journey through a day on campus — study, marks, sport and everything between." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="campus.css" />
+</head>
+<body>
+<a class="skip-link" href="#staticWrap">Skip to gallery</a>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <a class="brand" href="./">Campus<em>Portal</em></a>
+  <div class="topbar-right">
+    <span class="progress-label" id="progressLabel">000%</span>
+    <button class="btn btn-ghost" id="skipIntro" type="button">Skip intro</button>
+    <a class="btn btn-accent" href="./">Enter the portal</a>
+  </div>
+</header>
+
+<!-- ============ SCROLL SCENE ============ -->
+<div class="scroll-track" id="scrollTrack">
+  <div class="stage" id="stage">
+
+    <div class="intro" id="intro">
+      <p class="eyebrow">A scroll journey · Campus Portal</p>
+      <h1>Every morning,<br />a <em>palace</em> arrives.</h1>
+      <p class="intro-sub">Scroll through a day on campus — study, marks, sport and everything between.</p>
+    </div>
+
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+
+    <div class="captions" id="captions">
+      <div class="caption" data-caption="0">
+        <p class="caption-num">01</p>
+        <div>
+          <h2>The Arrival</h2>
+          <p>Where every morning begins.</p>
+        </div>
+      </div>
+      <div class="caption" data-caption="1">
+        <p class="caption-num">02</p>
+        <div>
+          <h2>The Study</h2>
+          <p>Quiet rooms, loud ambitions.</p>
+        </div>
+      </div>
+      <div class="caption" data-caption="2">
+        <p class="caption-num">03</p>
+        <div>
+          <h2>The Marks</h2>
+          <p>Every number tells a story.</p>
+        </div>
+      </div>
+      <div class="caption" data-caption="3">
+        <p class="caption-num">04</p>
+        <div>
+          <h2>The Game</h2>
+          <p>Sweat is a kind of scholarship.</p>
+        </div>
+      </div>
+      <div class="caption" data-caption="4">
+        <p class="caption-num">05</p>
+        <div>
+          <h2>The Return</h2>
+          <p>And they come back as graduates.</p>
+        </div>
+      </div>
+      <div class="caption caption-final" data-caption="5">
+        <p class="caption-num">06</p>
+        <div>
+          <h2>This is where it <em>happens.</em></h2>
+          <p>One campus, every chapter of a student&rsquo;s life.</p>
+        </div>
+      </div>
+    </div>
+
+    <a class="cta-round" id="ctaRound" href="./" aria-label="Enter the student portal">
+      <svg class="cta-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><path id="ctaCirclePath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" /></defs>
+        <text class="cta-ring-text"><textPath href="#ctaCirclePath">ENTER THE PORTAL · CAMPUS PORTAL · </textPath></text>
+      </svg>
+      <svg class="cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
+
+    <p class="scroll-hint" id="scrollHint">
+      Scroll to arrive
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </p>
+
+    <nav class="chapter-dots" id="chapterDots" aria-label="Chapters">
+      <button type="button" data-chapter="0"><span class="dot"></span><em>The Arrival</em></button>
+      <button type="button" data-chapter="1"><span class="dot"></span><em>The Study</em></button>
+      <button type="button" data-chapter="2"><span class="dot"></span><em>The Marks</em></button>
+      <button type="button" data-chapter="3"><span class="dot"></span><em>The Game</em></button>
+      <button type="button" data-chapter="4"><span class="dot"></span><em>The Return</em></button>
+    </nav>
+
+  </div>
+</div>
+
+<!-- ============ STATIC GALLERY (reduced motion) ============ -->
+<main class="static-wrap" id="staticWrap" hidden>
+  <header class="static-head">
+    <p class="eyebrow">A scroll journey · Campus Portal</p>
+    <h1>Every morning,<br />a <em>palace</em> arrives.</h1>
+    <p class="intro-sub">A day on campus — study, marks, sport and everything between.</p>
+  </header>
+  <div class="static-mosaic" id="staticMosaic"></div>
+  <div class="static-cta">
+    <a class="btn btn-marigold btn-lg" href="./">Enter the portal</a>
+  </div>
+</main>
+
+<!-- ============ DEVELOPER ============ -->
+<section class="developer" id="developer" aria-labelledby="developerTitle">
+  <div class="developer-media">
+    <p class="developer-media-label">The workspace — where the portal was built</p>
+    <div class="developer-strip">
+      <figure><img src="assets/dev-desk.jpg" alt="A programmer coding at a desk with two monitors" loading="lazy" decoding="async" /></figure>
+      <figure><img src="assets/dev-laptop.jpg" alt="Hands typing code on a laptop by a bright window" loading="lazy" decoding="async" /></figure>
+      <figure><img src="assets/dev-code.jpg" alt="Python code on a screen in a dark room" loading="lazy" decoding="async" /></figure>
+      <figure><img src="assets/dev-setup.jpg" alt="A tidy desk with a laptop, notebook and coffee" loading="lazy" decoding="async" /></figure>
+      <figure><img src="assets/dev-office.jpg" alt="A developer working at three monitors in a bright office" loading="lazy" decoding="async" /></figure>
+    </div>
+  </div>
+
+  <div class="developer-grid">
+    <div class="dev-block">
+      <h2 id="developerTitle" class="dev-name">Ganesh Shah</h2>
+      <p class="dev-lines">Developer — Student Management Portal<br />FastAPI · PostgreSQL · Plain JavaScript</p>
+    </div>
+    <div class="dev-block">
+      <p class="dev-label">Elsewhere</p>
+      <ul class="dev-links">
+        <li><a href="https://github.com/ganeshhshah-jpg" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/ganesh-shah-195774296/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:ganeshhshah@gmail.com">Email</a></li>
+        <li><a href="tel:+916206430682">Mobile</a></li>
+      </ul>
+    </div>
+    <div class="dev-block">
+      <p class="dev-label">Find me</p>
+      <p class="dev-lines">
+        <a href="tel:+916206430682">+91-6206430682</a><br />
+        <a href="mailto:ganeshhshah@gmail.com">ganeshhshah@gmail.com</a>
+      </p>
+    </div>
+    <div class="dev-block">
+      <p class="dev-label">The stack</p>
+      <p class="dev-mono">FastAPI — PostgreSQL<br />HTML · CSS · JavaScript<br />No frameworks, no build step</p>
+    </div>
+  </div>
+
+  <div class="developer-foot">
+    <p>Built as a demonstration. Film and photography from Pexels contributors.</p>
+    <p class="dev-foot-mono">Ganesh Shah — Campus Portal</p>
+  </div>
+</section>
+
+<ul class="sr-only">
+  <li>Chapter one, The Arrival: the campus building and students walking to class.</li>
+  <li>Chapter two, The Study: a study desk, the library, classrooms, science experiments and art class.</li>
+  <li>Chapter three, The Marks: a school report card with grades.</li>
+  <li>Chapter four, The Game: the basketball court, playground and school soccer.</li>
+  <li>Chapter five, The Return: graduation day, caps thrown into the sky.</li>
+</ul>
+
+<script src="campus.js"></script>
+</body>
+</html>
